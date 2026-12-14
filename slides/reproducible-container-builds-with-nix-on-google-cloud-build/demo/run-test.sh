@@ -11,8 +11,36 @@ repository="nix-talk-${suffix}"
 directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 created_bucket=false
 created_repository=false
+build_id=""
+build_finished=true
+
+build_status_of() {
+  gcloud builds describe "$1" --project "$project" --format 'value(status)' 2>/dev/null || echo UNKNOWN
+}
+
+wait_for_build() {
+  local status failures=0
+  while true; do
+    status="$(build_status_of "$1")"
+    case "$status" in
+      PENDING | QUEUED | WORKING) failures=0 ;;
+      UNKNOWN) failures=$((failures + 1)) ;;
+      *) break ;;
+    esac
+    if ((failures >= 6)); then
+      break
+    fi
+    sleep 10
+  done
+  echo "$status"
+}
 
 cleanup() {
+  if [[ -n "$build_id" && "$build_finished" == false ]]; then
+    echo "Cancelling build ${build_id} before deleting its resources."
+    gcloud builds cancel "$build_id" --project "$project" --quiet || true
+    wait_for_build "$build_id" >/dev/null
+  fi
   if [[ "$created_repository" == true ]]; then
     echo "Deleting repository ${repository}."
     gcloud artifacts repositories delete "$repository" \
@@ -49,15 +77,13 @@ build_id="$(gcloud builds submit "$directory" \
   --substitutions "_BUCKET=${bucket},_REGION=${region},_REPOSITORY=${repository}" \
   --async --format 'value(id)')"
 echo "Submitted build ${build_id}."
+build_finished=false
 
-while true; do
-  build_status="$(gcloud builds describe "$build_id" \
-    --project "$project" --format 'value(status)')"
-  case "$build_status" in
-    PENDING | QUEUED | WORKING) sleep 10 ;;
-    *) break ;;
-  esac
-done
+build_status="$(wait_for_build "$build_id")"
+case "$build_status" in
+  PENDING | QUEUED | WORKING | UNKNOWN) ;;
+  *) build_finished=true ;;
+esac
 echo "Build ${build_id} finished with status ${build_status}."
 [[ "$build_status" == SUCCESS ]] || status=1
 

@@ -7,7 +7,7 @@ steps:
       - |
         set -o errexit
         nix --version
-        expression='with import <nixpkgs> {}; runCommand "kiss" {} "echo hello > $$out"'
+        expression='with import <nixpkgs> {}; runCommand "sandbox-check" {} "echo hello > $$out"'
         nix-build --option sandbox true --no-out-link --expr "$$expression"
         nix-build --option sandbox true --no-out-link --check --expr "$$expression"
 options:
