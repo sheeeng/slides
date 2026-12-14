@@ -26,6 +26,7 @@
           default = pkgs.mkShell {
             packages = [
               pkgs.git
+              pkgs.google-cloud-sdk
               pkgs.nodejs
             ];
           };
