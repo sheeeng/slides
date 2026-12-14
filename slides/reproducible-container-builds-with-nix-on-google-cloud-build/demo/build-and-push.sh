@@ -25,10 +25,10 @@ nix shell --inputs-from . nixpkgs#curl nixpkgs#diffutils nixpkgs#jq nixpkgs#skop
   skopeo --insecure-policy copy --dest-creds "oauth2accesstoken:${token}" \
     "docker-archive:'"$image_path"'" "docker://'"$destination"'"
   echo "RESULT push=ok"
-  skopeo inspect --config "docker-archive:'"$image_path"'" \
-    | jq --compact-output .rootfs.diff_ids > /tmp/local-ids
-  skopeo inspect --config --creds "oauth2accesstoken:${token}" "docker://'"$destination"'" \
-    | jq --compact-output .rootfs.diff_ids > /tmp/remote-ids
+  local_config="$(skopeo inspect --config "docker-archive:'"$image_path"'")"
+  remote_config="$(skopeo inspect --config --creds "oauth2accesstoken:${token}" "docker://'"$destination"'")"
+  printf "%s" "$local_config" | jq --exit-status --compact-output .rootfs.diff_ids > /tmp/local-ids
+  printf "%s" "$remote_config" | jq --exit-status --compact-output .rootfs.diff_ids > /tmp/remote-ids
   diff /tmp/local-ids /tmp/remote-ids
   echo "RESULT diff-ids=match"
 '

@@ -964,7 +964,7 @@ The runner creates a bucket and an Artifact Registry repository in `cloud-nine-2
 
 ```bash
 nix develop --command gcloud builds submit --no-source \
-  --config docs/kiss-test/cloudbuild.yaml --project cloud-nine-265718
+  --config slides/reproducible-container-builds-with-nix-on-google-cloud-build/demo/cloudbuild-sandbox-check.yaml --project cloud-nine-265718
 ```
 
 If the file is not in the working tree, copy it from the session scratchpad first. Expected: build status SUCCESS.

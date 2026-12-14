@@ -5,24 +5,33 @@ set -o pipefail
 
 project="${GOOGLE_CLOUD_PROJECT:?Set GOOGLE_CLOUD_PROJECT.}"
 region="${GOOGLE_CLOUD_REGION:?Set GOOGLE_CLOUD_REGION.}"
-suffix="$(date +%s)"
+suffix="$(date +%s)-$$"
 bucket="${project}-nix-talk-${suffix}"
 repository="nix-talk-${suffix}"
 directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+created_bucket=false
+created_repository=false
 
 cleanup() {
-  echo "Deleting repository ${repository} and bucket ${bucket}."
-  gcloud artifacts repositories delete "$repository" \
-    --project "$project" --location "$region" --quiet || true
-  gcloud storage rm --recursive "gs://${bucket}" --project "$project" || true
+  if [[ "$created_repository" == true ]]; then
+    echo "Deleting repository ${repository}."
+    gcloud artifacts repositories delete "$repository" \
+      --project "$project" --location "$region" --quiet || true
+  fi
+  if [[ "$created_bucket" == true ]]; then
+    echo "Deleting bucket ${bucket}."
+    gcloud storage rm --recursive "gs://${bucket}" --project "$project" || true
+  fi
 }
 trap cleanup EXIT
 
 echo "Creating bucket ${bucket} and repository ${repository}."
 gcloud storage buckets create "gs://${bucket}" \
   --project "$project" --location "$region" --uniform-bucket-level-access
+created_bucket=true
 gcloud artifacts repositories create "$repository" \
   --project "$project" --location "$region" --repository-format docker
+created_repository=true
 
 project_number="$(gcloud projects describe "$project" --format 'value(projectNumber)')"
 member="serviceAccount:${project_number}-compute@developer.gserviceaccount.com"
@@ -33,15 +42,25 @@ gcloud artifacts repositories add-iam-policy-binding "$repository" \
   --member "$member" --role roles/artifactregistry.writer
 
 status=0
-gcloud builds submit "$directory" \
+build_id="$(gcloud builds submit "$directory" \
   --project "$project" \
   --config "${directory}/cloudbuild.yaml" \
   --gcs-source-staging-dir "gs://${bucket}/source" \
   --substitutions "_BUCKET=${bucket},_REGION=${region},_REPOSITORY=${repository}" \
-  --suppress-logs || status=$?
+  --async --format 'value(id)')"
+echo "Submitted build ${build_id}."
 
-build_id="$(gcloud builds list --project "$project" \
-  --sort-by '~createTime' --limit 1 --format 'value(id)')"
+while true; do
+  build_status="$(gcloud builds describe "$build_id" \
+    --project "$project" --format 'value(status)')"
+  case "$build_status" in
+    PENDING | QUEUED | WORKING) sleep 10 ;;
+    *) break ;;
+  esac
+done
+echo "Build ${build_id} finished with status ${build_status}."
+[[ "$build_status" == SUCCESS ]] || status=1
+
 log="$(gcloud builds log "$build_id" --project "$project")"
 printf '%s\n' "$log"
 
