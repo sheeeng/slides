@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- The deck folder is `slides/reproducible-container-builds-nix-google-cloud-build/`.
+- The deck folder is `slides/reproducible-container-builds-with-nix-on-google-cloud-build/`.
 - Do not edit `talks.toml` or any other deck.
 - `run-test.sh` reads `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_REGION`. Neither has a default.
 - The builder image is `nixos/nix@sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90`.
@@ -41,7 +41,7 @@
 | `slides/<deck>/demo/run-test.sh` | The runner. |
 | `.github/workflows/github-pages.yml` | CI wiring. |
 
-In this plan, `<deck>` means `reproducible-container-builds-nix-google-cloud-build`.
+In this plan, `<deck>` means `reproducible-container-builds-with-nix-on-google-cloud-build`.
 
 ---
 
@@ -62,14 +62,14 @@ In this plan, `<deck>` means `reproducible-container-builds-nix-google-cloud-bui
 Run from the repository root:
 
 ```bash
-deck=slides/reproducible-container-builds-nix-google-cloud-build
+deck=slides/reproducible-container-builds-with-nix-on-google-cloud-build
 source=slides/reproducible-environments-docker-vs-nix
 mkdir --parents "$deck/assets" "$deck/test" "$deck/demo"
 cp --recursive "$source/themes" "$deck/themes"
 cp "$source/marp.config.mjs" "$source/package.json" "$source/package-lock.json" "$deck/"
 cp "$source/assets/nix-wallpaper-nineish.webp" "$deck/assets/"
 cp "$source"/assets/nix-snowflake-*.svg "$deck/assets/"
-perl -pi -e 's/reproducible-environments-docker-vs-nix/reproducible-container-builds-nix-google-cloud-build/g' "$deck/package.json" "$deck/package-lock.json"
+perl -pi -e 's/reproducible-environments-docker-vs-nix/reproducible-container-builds-with-nix-on-google-cloud-build/g' "$deck/package.json" "$deck/package-lock.json"
 ```
 
 - [ ] **Step 2: Add the test script**
@@ -103,7 +103,7 @@ import { fileURLToPath } from "node:url";
 
 const deckDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const deckUrl =
-  "https://sheeeng.github.io/slides/reproducible-container-builds-nix-google-cloud-build/";
+  "https://sheeeng.github.io/slides/reproducible-container-builds-with-nix-on-google-cloud-build/";
 const agendaUrl =
   "https://my.doag.org/events/devland/2027/agenda/#agendaId.9384#eventDay.1804201200.";
 
@@ -176,7 +176,7 @@ description: "How Nix pins container build inputs, and how to run, cache, rebuil
 theme: uncover
 transition: fade
 author: "Leonard Sheng Sheng Lee"
-header: "[Reproducible Container Builds with Nix on Google Cloud Build](https://sheeeng.github.io/slides/reproducible-container-builds-nix-google-cloud-build/) | [DevLand 2027](https://my.doag.org/events/devland/2027/agenda/#agendaId.9384#eventDay.1804201200.)"
+header: "[Reproducible Container Builds with Nix on Google Cloud Build](https://sheeeng.github.io/slides/reproducible-container-builds-with-nix-on-google-cloud-build/) | [DevLand 2027](https://my.doag.org/events/devland/2027/agenda/#agendaId.9384#eventDay.1804201200.)"
 footer: "Built from [`__GIT_SHA__`](https://github.com/sheeeng/slides/commit/__GIT_REVISION__). Made with [Marp](https://marp.app/) by [Leonard Sheng Sheng Lee](https://github.com/sheeeng)."
 paginate: true
 _paginate: false
@@ -268,7 +268,7 @@ Expected: FAIL with "found 1 slides".
 ```bash
 nix shell nixpkgs#qrencode --command qrencode --type SVG \
   --output "$deck/assets/qr-slides.svg" \
-  "https://sheeeng.github.io/slides/reproducible-container-builds-nix-google-cloud-build/"
+  "https://sheeeng.github.io/slides/reproducible-container-builds-with-nix-on-google-cloud-build/"
 ```
 
 - [ ] **Step 4: Append the slides**
@@ -896,7 +896,7 @@ Expected: hits in the matrix, the artifact download step, and possibly the publi
 In `build-slides`, under `matrix.slide`, add before the `reproducible-environments-docker-vs-nix` entry:
 
 ```yaml
-          - name: reproducible-container-builds-nix-google-cloud-build
+          - name: reproducible-container-builds-with-nix-on-google-cloud-build
 ```
 
 - [ ] **Step 3: Add the test step**
@@ -916,14 +916,14 @@ In `deploy`, add before the `reproducible-environments-docker-vs-nix` download s
 ```yaml
       - uses: actions/download-artifact@v8.0.2
         with:
-          name: slides-reproducible-container-builds-nix-google-cloud-build
-          path: public/reproducible-container-builds-nix-google-cloud-build
+          name: slides-reproducible-container-builds-with-nix-on-google-cloud-build
+          path: public/reproducible-container-builds-with-nix-on-google-cloud-build
 ```
 
 - [ ] **Step 5: Check the workflow**
 
 ```bash
-grep --count "reproducible-container-builds-nix-google-cloud-build" .github/workflows/github-pages.yml
+grep --count "reproducible-container-builds-with-nix-on-google-cloud-build" .github/workflows/github-pages.yml
 ```
 
 Expected: at least 3. Also run any workflow linter that the repository configures. Report other files that list decks, such as `index.html` or `README.md`, and do not edit them.

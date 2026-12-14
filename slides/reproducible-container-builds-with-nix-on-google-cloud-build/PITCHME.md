@@ -6,7 +6,7 @@ description: "How Nix pins container build inputs, and how to run, cache, rebuil
 theme: uncover
 transition: fade
 author: "Leonard Sheng Sheng Lee"
-header: "[Reproducible Container Builds with Nix on Google Cloud Build](https://sheeeng.github.io/slides/reproducible-container-builds-nix-google-cloud-build/) | [DevLand 2027](https://my.doag.org/events/devland/2027/agenda/#agendaId.9384#eventDay.1804201200.)"
+header: "[Reproducible Container Builds with Nix on Google Cloud Build](https://sheeeng.github.io/slides/reproducible-container-builds-with-nix-on-google-cloud-build/) | [DevLand 2027](https://my.doag.org/events/devland/2027/agenda/#agendaId.9384#eventDay.1804201200.)"
 footer: "Built from [`__GIT_SHA__`](https://github.com/sheeeng/slides/commit/__GIT_REVISION__). Made with [Marp](https://marp.app/) by [Leonard Sheng Sheng Lee](https://github.com/sheeeng)."
 paginate: true
 _paginate: false

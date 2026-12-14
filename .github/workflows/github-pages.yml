@@ -16,7 +16,7 @@ jobs:
         slide:
           - name: demystifying-the-nix-store
           - name: governing-azure-resources-with-policy
-          - name: reproducible-container-builds-nix-google-cloud-build
+          - name: reproducible-container-builds-with-nix-on-google-cloud-build
           - name: reproducible-environments-docker-vs-nix
           - name: running-kernel-based-virtual-machine
           - name: tracking-nixpkgs-merged-pull-requests
@@ -103,8 +103,8 @@ jobs:
           path: public/governing-azure-resources-with-policy
       - uses: actions/download-artifact@v8.0.2
         with:
-          name: slides-reproducible-container-builds-nix-google-cloud-build
-          path: public/reproducible-container-builds-nix-google-cloud-build
+          name: slides-reproducible-container-builds-with-nix-on-google-cloud-build
+          path: public/reproducible-container-builds-with-nix-on-google-cloud-build
       - uses: actions/download-artifact@v8.0.2
         with:
           name: slides-reproducible-environments-docker-vs-nix

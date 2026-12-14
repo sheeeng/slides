@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const deckDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const deckUrl =
-  "https://sheeeng.github.io/slides/reproducible-container-builds-nix-google-cloud-build/";
+  "https://sheeeng.github.io/slides/reproducible-container-builds-with-nix-on-google-cloud-build/";
 const agendaUrl =
   "https://my.doag.org/events/devland/2027/agenda/#agendaId.9384#eventDay.1804201200.";
 

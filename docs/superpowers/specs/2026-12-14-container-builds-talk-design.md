@@ -28,7 +28,7 @@ Out of scope:
 ## Layout
 
 The new folder is
-`slides/reproducible-container-builds-nix-google-cloud-build/`.
+`slides/reproducible-container-builds-with-nix-on-google-cloud-build/`.
 
 | Path | Purpose |
 | --- | --- |

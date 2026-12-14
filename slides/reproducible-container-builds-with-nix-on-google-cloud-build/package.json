@@ -1,5 +1,5 @@
 {
-  "name": "reproducible-container-builds-nix-google-cloud-build",
+  "name": "reproducible-container-builds-with-nix-on-google-cloud-build",
   "version": "0.0.0",
   "author": "Yuki Hattori <yukihattori1116@gmail.com>",
   "license": "WTFPL",
