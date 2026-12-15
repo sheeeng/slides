@@ -826,10 +826,17 @@ wait_for_build() {
 }
 
 cleanup() {
+  local final_status
   if [[ -n "$build_id" && "$build_finished" == false ]]; then
     echo "Cancelling build ${build_id} before deleting its resources."
     gcloud builds cancel "$build_id" --project "$project" --quiet || true
-    wait_for_build "$build_id" >/dev/null
+    final_status="$(wait_for_build "$build_id")"
+    case "$final_status" in
+      PENDING | QUEUED | WORKING | UNKNOWN)
+        echo "Build ${build_id} may still run. Keeping repository ${repository} and bucket ${bucket}." >&2
+        return
+        ;;
+    esac
   fi
   if [[ "$created_repository" == true ]]; then
     echo "Deleting repository ${repository}."
