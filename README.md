@@ -133,6 +133,7 @@ Replace `demystifying-the-nix-store` with any of the other slide directories:
 - `reproducible-environments-docker-vs-nix`
 - `running-kernel-based-virtual-machine`
 - `tracking-nixpkgs-merged-pull-requests`
+- `zero-to-nix-build-your-own-reproducible-environments`
 
 ## Attribution
 

@@ -1,6 +1,18 @@
 # In-person talk locations. Virtual-only appearances are omitted.
 
 [[talk]]
+title = "Zero to Nix: Build Your Own Reproducible Environments"
+event = "Booster Conference 2027"
+date = "2027"
+continent = "Europe"
+country = "Norway"
+city = "Bergen"
+lat = 60.3913
+lng = 5.3221
+url = "zero-to-nix-build-your-own-reproducible-environments/"
+conf_url = "https://www.boosterconf.no/2027/program/wednesday/9_short_talks_and_workshops/dreggen_7/zero-to-nix-build-your-own-reproducible-environments/"
+
+[[talk]]
 title = "The Giant Immutable LEGO Set: Demystifying the Nix Store"
 event = "Devoxx Morocco 2026"
 date = "2026-11-04"
