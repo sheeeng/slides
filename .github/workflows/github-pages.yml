@@ -136,7 +136,7 @@ jobs:
             landing-dist/index.html > public/index.html
           cp talks-dist/index.html public/talks/index.html
           cp --recursive talks-dist/talks-assets public/talks/talks-assets
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           name: github-pages-${{ github.run_attempt }}
           path: public/
